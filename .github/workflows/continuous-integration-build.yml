@@ -23,6 +23,16 @@ jobs:
       - name: Checkout source code
         uses: actions/checkout@v4
 
+      - name: Print PR context
+        if: github.event_name == 'pull_request'
+        run: |
+          echo "event_name=${{ github.event_name }}"
+          echo "ref=${{ github.ref }}"
+          echo "head_ref=${{ github.head_ref }}"
+          echo "base_ref=${{ github.base_ref }}"
+          echo "actor=${{ github.actor }}"
+          echo "repository=${{ github.repository }}"
+
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
