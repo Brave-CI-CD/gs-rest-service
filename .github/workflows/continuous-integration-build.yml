@@ -66,3 +66,29 @@ jobs:
       - name: Build Complete Kotlin with Gradle
         working-directory: ./complete-kotlin
         run: ./gradlew --no-daemon build
+
+  docker-build:
+    name: Build Docker Image (complete)
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Checkout source code
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+          cache: maven
+
+      - name: Package complete module
+        working-directory: ./complete
+        run: ./mvnw --batch-mode clean package
+
+      - name: Build Docker image
+        run: docker build -t java-orders-api:${{ github.sha }} ./complete
+
+      - name: Show built images
+        run: docker image ls | grep java-orders-api
